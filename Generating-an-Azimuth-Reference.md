@@ -11,9 +11,18 @@ ref <- AzimuthReference(
   dims = 1:50,
   k.param = 31
 )
+saveRDS(ref, file = "ref.Rds")
 ```
 
-For more example, please see the [azimuth-references](https://github.com/satijalab/azimuth-references) repository. 
+For more examples, please see the [azimuth-references](https://github.com/satijalab/azimuth-references) repository. 
+
+# Saving the annoy index
+
+In addition to the `ref.Rds` file, Azimuth requires a pre-computed annoy index on the reference data. This can be saved to a file with the `SaveAnnoyIndex` function.
+
+```R
+SaveAnnoyIndex(object = ref[["refdr.annoy.neighbors"]], file = "idx.annoy")
+```
 
 # Validating an Azimuth Reference 
 
